@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>L1 Translator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="card" id="card">
+    <header class="row header">
+      <img class="mark" id="mark" src="icons/l1-icon-dark.png" alt="">
+      <div class="chips" id="chips"></div>
+      <button class="icon framed" id="gear" title="Settings" aria-label="Settings"></button>
+    </header>
+
+    <section class="main" id="mainView">
+      <div class="row field-row">
+        <button class="icon framed" id="grab" title="Take the selection" aria-label="Take the selection"></button>
+        <input class="field" id="input" type="text" placeholder="Text to translate" autocomplete="off" spellcheck="false">
+        <button class="icon bare" id="clear" title="Clear" aria-label="Clear" hidden></button>
+      </div>
+
+      <div class="status" id="status" hidden>
+        <span class="status-text" id="statusText"></span>
+        <button class="icon bare" id="statusAction" title="" aria-label="" hidden></button>
+      </div>
+
+      <div class="row output-row" id="outputRow" hidden>
+        <button class="icon framed" id="copy" title="Copy the translation" aria-label="Copy the translation"></button>
+        <p class="output" id="output"></p>
+      </div>
+
+      <footer class="row footer">
+        <span class="hint">Enter translates · Esc closes</span>
+        <button class="link" id="historyToggle">History</button>
+      </footer>
+
+      <div class="history" id="history" hidden></div>
+    </section>
+
+    <section class="settings" id="settingsView" hidden>
+      <h2 class="section">API key</h2>
+      <div class="row field-row">
+        <input class="field" id="keyField" type="password" placeholder="Paste the provider key" autocomplete="off" spellcheck="false">
+        <button class="icon bare" id="showKey" title="Show the key" aria-label="Show the key"></button>
+        <button class="icon bare" id="pasteKey" title="Paste the key from the clipboard" aria-label="Paste the key from the clipboard"></button>
+      </div>
+      <p class="note" id="keyNote">Stored in this profile, unencrypted, like a cookie.</p>
+
+      <h2 class="section">Model</h2>
+      <input class="field" id="modelField" type="text" autocomplete="off" spellcheck="false">
+      <h2 class="section">Fallback model</h2>
+      <input class="field" id="fallbackField" type="text" placeholder="empty for none" autocomplete="off" spellcheck="false">
+      <h2 class="section">Endpoint</h2>
+      <input class="field" id="endpointField" type="text" autocomplete="off" spellcheck="false">
+      <h2 class="section">Character limit</h2>
+      <input class="field" id="limitField" type="text" inputmode="numeric" autocomplete="off">
+
+      <h2 class="section">Language</h2>
+      <div class="row field-row">
+        <input class="field" id="languageField" type="text" placeholder="Search a language" autocomplete="off" spellcheck="false">
+        <button class="icon bare" id="languageCaret" title="All languages" aria-label="All languages"></button>
+      </div>
+      <div class="picker" id="languagePicker" hidden></div>
+
+      <p class="problem" id="problem" hidden></p>
+      <div class="footer settings-footer">
+        <button class="link" id="closeSettings">Done</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="lib/model.js"></script>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

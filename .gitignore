@@ -1,0 +1,6 @@
+# Load-test scaffolding: the copy of the folder the verifier loads, and the
+# Chromium profile it runs in.
+.verify/
+node_modules/
+.DS_Store
+__pycache__/

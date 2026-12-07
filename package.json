@@ -1,0 +1,12 @@
+{
+  "name": "c1-chrome-translator",
+  "version": "0.1.0",
+  "private": true,
+  "description": "L1 Translator: a Chrome popup that translates the selection or a typed line through an OpenAI-compatible endpoint.",
+  "scripts": {
+    "test": "node scripts/test-model.js",
+    "verify": "node scripts/verify-extension.mjs",
+    "icons": "python3 scripts/make-icons.py"
+  },
+  "license": "MIT"
+}
